@@ -1,0 +1,115 @@
+<group name="lab,soc_lab,">
+  <rule id="100100" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_source_ip />
+    <description>soc-lab: repeated failed logins from one source (brute force)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,</group>
+  </rule>
+
+  <rule id="100101" level="12" frequency="1" timeframe="300">
+    <if_matched_sid>100100</if_matched_sid>
+    <if_sid>100111</if_sid>
+    <same_source_ip />
+    <description>soc-lab: successful login after a burst of failures (possible credential stuffing success)</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,</group>
+  </rule>
+
+  <rule id="100102" level="8" frequency="5" timeframe="60">
+    <if_matched_sid>100112</if_matched_sid>
+    <same_source_ip />
+    <description>soc-lab: web content scanning of administrative and backup paths</description>
+    <mitre>
+      <id>T1595</id>
+    </mitre>
+    <group>web_scan,</group>
+  </rule>
+
+  <rule id="100103" level="10">
+    <if_sid>100112</if_sid>
+    <regex type="pcre2">\.\./</regex>
+    <description>soc-lab: directory traversal attempt against the web root</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>web_attack,</group>
+  </rule>
+
+  <rule id="100104" level="13">
+    <if_sid>100113</if_sid>
+    <regex type="pcre2">(?i)(/dev/tcp/|nc -e|bash -i|sh -i|socat .*exec)</regex>
+    <description>soc-lab: reverse shell command submitted to the application</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>execution,</group>
+  </rule>
+
+  <rule id="100105" level="9" frequency="2" timeframe="300">
+    <if_sid>100113</if_sid>
+    <regex type="pcre2">(?i)(sudo -l|-perm -4000|/etc/shadow|crontab -l)</regex>
+    <same_source_ip />
+    <description>soc-lab: privilege escalation reconnaissance</description>
+    <mitre>
+      <id>T1548</id>
+    </mitre>
+    <group>privilege_escalation,</group>
+  </rule>
+
+  <rule id="100106" level="12">
+    <if_sid>100113</if_sid>
+    <regex type="pcre2">(?i)(/etc/shadow|/etc/gshadow|/root/\.ssh|id_rsa)</regex>
+    <description>soc-lab: attempt to read a credential store</description>
+    <mitre>
+      <id>T1003</id>
+    </mitre>
+    <group>credential_access,</group>
+  </rule>
+
+  <rule id="100107" level="11">
+    <if_sid>100114</if_sid>
+    <field name="bytes">^\d{7,}$</field>
+    <description>soc-lab: large upload consistent with data exfiltration</description>
+    <mitre>
+      <id>T1041</id>
+    </mitre>
+    <group>exfiltration,</group>
+  </rule>
+
+  <rule id="100110" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event">^login_attempt$</field>
+    <field name="success">^false$</field>
+    <description>soc-lab: base event, failed login attempt</description>
+  </rule>
+
+  <rule id="100111" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event">^login_attempt$</field>
+    <field name="success">^true$</field>
+    <description>soc-lab: base event, successful login</description>
+  </rule>
+
+  <rule id="100112" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event">^http_request$</field>
+    <description>soc-lab: base event, HTTP request</description>
+  </rule>
+
+  <rule id="100113" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event">^shell_command$</field>
+    <description>soc-lab: base event, command submitted to the application</description>
+  </rule>
+
+  <rule id="100114" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event">^upload$</field>
+    <description>soc-lab: base event, file upload</description>
+  </rule>
+</group>

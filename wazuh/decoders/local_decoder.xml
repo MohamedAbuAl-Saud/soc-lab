@@ -1,0 +1,8 @@
+<decoder name="soc-lab-json">
+  <program_name>lab-target</program_name>
+</decoder>
+
+<decoder name="soc-lab-json-fields">
+  <parent>soc-lab-json</parent>
+  <json_null />
+</decoder>

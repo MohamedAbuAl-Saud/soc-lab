@@ -1,0 +1,93 @@
+{
+  "rules": [
+    {
+      "id": "100100",
+      "name": "Repeated failed logins from one source",
+      "level": 10,
+      "mitre": "T1110",
+      "window_seconds": 60,
+      "threshold": 5,
+      "event": "login_attempt",
+      "condition": {"success": false},
+      "description": "Five or more failed authentication attempts from the same source inside the window."
+    },
+    {
+      "id": "100101",
+      "name": "Successful login after a burst of failures",
+      "level": 12,
+      "mitre": "T1078",
+      "window_seconds": 300,
+      "threshold": 1,
+      "event": "login_attempt",
+      "condition": {"success": true},
+      "requires": "100100",
+      "description": "A valid session started from a source that had just been failing authentication, the signature of a successful password guess."
+    },
+    {
+      "id": "100102",
+      "name": "Web content scanning",
+      "level": 8,
+      "mitre": "T1595",
+      "window_seconds": 60,
+      "threshold": 5,
+      "event": "http_request",
+      "path_pattern": "^(/admin|/phpmyadmin|/\\.env|/wp-login\\.php|/server-status|/actuator|/\\.git|/backup|/shell\\.php|/cgi-bin|/console)",
+      "description": "A sequence of requests for administrative, backup and debug paths, the fingerprint of an automated scanner."
+    },
+    {
+      "id": "100103",
+      "name": "Directory traversal attempt",
+      "level": 10,
+      "mitre": "T1190",
+      "window_seconds": 0,
+      "threshold": 1,
+      "event": "http_request",
+      "path_pattern": "\\.\\./",
+      "description": "A request path that walks up the directory tree to reach files outside the web root."
+    },
+    {
+      "id": "100104",
+      "name": "Reverse shell command submitted",
+      "level": 13,
+      "mitre": "T1059",
+      "window_seconds": 0,
+      "threshold": 1,
+      "event": "shell_command",
+      "command_pattern": "(/dev/tcp/|nc -e|bash -i|sh -i|socat .*exec)",
+      "description": "A command that opens an interactive shell back to a remote host."
+    },
+    {
+      "id": "100105",
+      "name": "Privilege escalation reconnaissance",
+      "level": 9,
+      "mitre": "T1548",
+      "window_seconds": 300,
+      "threshold": 2,
+      "event": "shell_command",
+      "command_pattern": "(sudo -l|-perm -4000|/etc/shadow|crontab -l)",
+      "description": "Commands that enumerate sudo rights, setuid binaries, cron entries or the shadow file."
+    },
+    {
+      "id": "100106",
+      "name": "Credential store read attempt",
+      "level": 12,
+      "mitre": "T1003",
+      "window_seconds": 0,
+      "threshold": 1,
+      "event": "shell_command",
+      "command_pattern": "(/etc/shadow|/etc/gshadow|/root/\\.ssh|id_rsa)",
+      "description": "An attempt to read a file that stores credentials."
+    },
+    {
+      "id": "100107",
+      "name": "Large upload, possible data exfiltration",
+      "level": 11,
+      "mitre": "T1041",
+      "window_seconds": 300,
+      "threshold": 1,
+      "event": "upload",
+      "min_bytes": 1048576,
+      "description": "An upload larger than one megabyte from a client that is not a known backup agent."
+    }
+  ]
+}
