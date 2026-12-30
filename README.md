@@ -124,3 +124,12 @@ Everything here is for a lab you own. The target binds to loopback, the payloads
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Author
+
+Mohamed Abu Al-Saud Izzat
+Telegram: @A_Y_TR
+
+## Copyright
+
+© 2026 Mohamed Abu Al-Saud Izzat. All rights reserved.

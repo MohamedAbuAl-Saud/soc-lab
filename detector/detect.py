@@ -186,7 +186,9 @@ def write_markdown(report, path):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Apply the lab detection rules to captured events.")
+    parser = argparse.ArgumentParser(description="Apply the lab detection rules to captured events.",
+        epilog='Mohamed Abu Al-Saud Izzat - Telegram @A_Y_TR - © 2026 Mohamed Abu Al-Saud Izzat. All rights reserved.',
+    )
     parser.add_argument("--events", default="logs/lab-target.jsonl")
     parser.add_argument("--rules", default="detector/rules.json")
     parser.add_argument("--json-out", default="reports/alerts.json")

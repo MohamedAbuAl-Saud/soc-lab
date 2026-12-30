@@ -72,7 +72,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(
+        epilog='Mohamed Abu Al-Saud Izzat - Telegram @A_Y_TR - © 2026 Mohamed Abu Al-Saud Izzat. All rights reserved.',
+    )
     parser.add_argument("--port", type=int, default=8088)
     parser.add_argument("--log", default="logs/lab-target.jsonl")
     args = parser.parse_args()
